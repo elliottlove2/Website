@@ -329,10 +329,7 @@
     mirrors: {
       tab: "Mirrors",
       sub: "Pin(2) → O(2)",
-      hint:
-        "The light grey cat is the starting point. " +
-        "Drag an arrow to turn its mirror. Tap an arrow to flip its normal: same mirror, " +
-        "same cat, opposite sign in the upper diagram. Drag any cat to move it.",
+      hint: "",
     },
     spin: {
       tab: "Spin",
@@ -414,7 +411,7 @@
     .sw.dot { background: var(--psc-muted); }
     .sw.ring { border: 2px solid var(--psc-muted); }
 
-    .readout { font-size: 0.94em; min-height: 7.5em; }
+    .readout { font-size: 0.94em; min-height: 0; }
     .readout p { margin: 0 0 0.5em; }
     .readout .eq { font-family: var(--psc-math-font); font-size: 1.06em; }
     .readout i { font-family: var(--psc-math-font); }
@@ -1624,25 +1621,10 @@
     }
 
     #readMirrors() {
-      const g = last(this.#products());
       const n = this.#mirrors.length;
-      const d = describe(g);
-      const word = this.#mirrors.map((_, i) => `u${sub(i + 1)}`).reverse().join("");
-      const bounces = `${n} reflection${n === 1 ? "" : "s"}`;
-      const what =
-        n === 0
-          ? "No mirrors yet, so the cat is untouched."
-          : d.odd
-            ? `${bounces} (an odd number) make a <b>reflection</b> across the line at ` +
-              `${radians(mod(d.line, Math.PI))}. This <i>g</i> is in Pin(2) but not in Spin(2).`
-            : `${bounces} (an even number) make a <b>rotation</b> by ${radians(turn(d.angle))}. ` +
-              `This <i>g</i> lies in Spin(2).`;
-      return (
-        `<p class="eq"><i>g</i> = ${n ? `${word} = ${formatMv(g)}` : "1"}</p>` +
-        `<p>${what}</p>` +
-        `<p class="aside">${MINUS}<i>g</i> = ${formatMv(neg(g))} draws exactly the same cat. ` +
-        `Flip any normal to swap the two.</p>`
-      );
+      if (n !== 2) return `<p>${n} mirror${n === 1 ? "" : "s"}</p>`;
+      const delta = turn(this.#mirrors[1].angle - this.#mirrors[0].angle);
+      return `<p class="eq">Normal angle δ = ${radians(delta)} &nbsp; Rotation 2δ = ${radians(2 * delta)}</p>`;
     }
 
     #readSpin() {

@@ -135,7 +135,7 @@
 #harmonic-oscillators .post-section > .blog-visualization { margin-top: 24px; }
     </style>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.css" integrity="sha384-lPx0C4zIUZLpveABMwOFcFeGZwsvKBJfhJ85FN1PYOV7xApBcFMhcAEMVKF8loOI" crossorigin="anonymous">
-    <script src="js/pin-spin-cat.js?v=20261015-cleanup" defer></script>
+    <script src="js/pin-spin-cat.js?v=20261031-simple" defer></script>
     <script src="js/bloch-sphere.js?v=20261019-amber-plane" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/katex.min.js" integrity="sha384-19KE2cFb3U+RUWmyhBz7aLOGDG8WrRC6hE3oY/HTZZlAAVWYTdmvLC//+TIV3zUx" crossorigin="anonymous" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/katex@0.18.9/dist/contrib/auto-render.min.js" integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous" defer></script>
@@ -502,7 +502,7 @@ Two things to look out for: first, when the normal vectors are flipped, the mirr
                     <details class="blog-demo" name="reflections-2d-demos">
                         <summary>Loops of rotations</summary>
                         <div class="post-text demo-intro">
-                            <p data-edit-id="loops-paragraph-2" data-edit-label="Paragraph 2" data-edit-group="2D · Loops of rotations" data-edit-multiline="true">Move the cat around by moving one of the normal vectors. When the cat travels around a full 360 degrees, the normal vector is flipped. To get the normal vector back to where it started, the cat goes around twice. </p>
+                            <p data-edit-id="loops-paragraph-2" data-edit-label="Paragraph 2" data-edit-group="2D · Loops of rotations" data-edit-multiline="true">Move the cat around by dragging it or changing the angle. When the cat travels around a full 360 degrees, the normal vector is flipped. To get the normal vector back to where it started, the cat goes around twice. </p>
                         </div>
                         <template class="demo-template">
                             <pin-spin-cat class="blog-visualization" modes="spin" mode="spin" theme="light" aria-label="Loops of rotations demo"></pin-spin-cat>
@@ -573,7 +573,15 @@ This is a rotation with angle $2(\phi-\theta)$, which is twice the angle between
                         <p data-edit-id="reflections-more-math-text" data-edit-label="Section text" data-edit-group="More Math Details" data-edit-multiline="true">In 2D, we can describe a rotation of $\theta$ as \[R(\theta)=\begin{pmatrix} \cos \theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta  \end{pmatrix}.\]
 Another way to write this is with complex numbers \[e^{i\theta}=\cos\theta + i\sin\theta,\]
 so for any vector $\begin{pmatrix} a \\ b\end{pmatrix}\in \R^2$ the image under $R(\theta)$ is the same as the complex number \[e^{i\theta}(a+bi).\] 
-This makes it easy to represent rotations in 2D as complex numbers. To do something similar for 3D rotations there are quaternions. </p>
+This makes it easy to represent rotations in 2D as complex numbers. To do something similar for 3D rotations there are quaternions. 
+
+The quaternions are a 4-dimensional algebra over $\R$ with basis $\{1,i,j,k\}$ and relations \[i^2=j^2=k^2=-1, \quad ij=k, \quad jk=i,\quad ki=j. \] 
+For a vector $v=(a,b,c)^T\in\R^3$, the quaternions provide a concise way to write the new vector that we get after rotating $v$ about the axis $n$ for some unit vector $n$. Write the vector as $ai+bj+ck$, then the rotation of angle $\theta$ about the unit axis $n=(n_1,n_2,n_3)$ is the product \[q(ai+bj+ck)q^{-1},\qquad q=\cos\frac{\theta}{2}+(n_1i+n_2j+n_3k)\sin\frac{\theta}{2}.\] Here $q$ is a unit quaternion, so $q^{-1}=\overline q$.
+
+In 2D we have complex numbers, and in 3D quaternions. To represent rotations of vectors in $\R^n$ we can use Clifford algebras. Given a vector space $V$ and a quadratic form $Q$ on $V$, the Clifford algebra $C(V,Q)$ is an associative algebra which contains a copy of $V$ and such that $v^2=Q(v)$ for all $v\in V$. This is the defining "universal property" of Clifford algebras, and to show that Clifford algebras exist for any $(V,Q)$ you can start with the tensor algebra and then take a quotient to enforce the desired relations. More practically, a basis $e_1,\dots,e_n$ for $V$ generates $C(V,Q)$ as an algebra, with the relations \[e_i^2=Q(e_i), \quad e_ie_j=-e_je_i.\]  
+Then a basis for $C(V,Q)$ is \[\{e_{i_1}\cdots e_{i_k}:1\leq i_1&lt;\cdots&lt;i_k\leq n, 0\leq k\leq n\}\]
+where the $k=0$ case is just 1, which makes the dimension \[\dim C(V,Q) = \sum_{k=0}^n\binom{n}{k}=2^n.\]
+These are Clifford algebras, although I have been pretty loose with the details, this gets the point across still I think. </p>
                     </div>
                 </details>
 
