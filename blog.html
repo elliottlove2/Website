@@ -534,12 +534,12 @@ Combining two reflections leads to the matrix product \[M(\phi)M(\theta) = \begi
 -\cos 2\theta &amp; -\sin 2\theta\\
 -\sin 2\theta &amp; \cos 2\theta
 \end{pmatrix}\]
-which after applying the double angle identity leads to \[M(\phi)M(\theta)=
+which after applying a trig identity leads to \[M(\phi)M(\theta)=
 \begin{pmatrix}
 \cos\bigl(2(\phi-\theta)\bigr) &amp; -\sin\bigl(2(\phi-\theta)\bigr)\\
 \sin\bigl(2(\phi-\theta)\bigr) &amp; \cos\bigl(2(\phi-\theta)\bigr)
 \end{pmatrix}. \]
-This is a rotation with angle $2(\phi-\theta)$, which is twice the angle between the two axes of reflection. This angle doubling is illustrated in the next section on loops of rotations. </p>
+This is a rotation with angle $2(\phi-\theta)$, which is twice the angle between the two axes of reflection. This angle doubling is illustrated in the loops of rotations demo above. </p>
                             </div>
                     </details>
                 </details>
@@ -576,12 +576,24 @@ so for any vector $\begin{pmatrix} a \\ b\end{pmatrix}\in \R^2$ the image under 
 This makes it easy to represent rotations in 2D as complex numbers. To do something similar for 3D rotations there are quaternions. 
 
 The quaternions are a 4-dimensional algebra over $\R$ with basis $\{1,i,j,k\}$ and relations \[i^2=j^2=k^2=-1, \quad ij=k, \quad jk=i,\quad ki=j. \] 
-For a vector $v=(a,b,c)^T\in\R^3$, the quaternions provide a concise way to write the new vector that we get after rotating $v$ about the axis $n$ for some unit vector $n$. Write the vector as $ai+bj+ck$, then the rotation of angle $\theta$ about the unit axis $n=(n_1,n_2,n_3)$ is the product \[q(ai+bj+ck)q^{-1},\qquad q=\cos\frac{\theta}{2}+(n_1i+n_2j+n_3k)\sin\frac{\theta}{2}.\] Here $q$ is a unit quaternion, so $q^{-1}=\overline q$.
+For a vector $v=(a,b,c)^T\in\R^3$, the quaternions provide a concise way to write the new vector that we get after rotating $v$ about the axis $n$ for some unit vector $n$. Write the vector as $ai+bj+ck$, then the rotation of angle $\theta$ about the unit axis $n=(n_1,n_2,n_3)$ is the product \[q(ai+bj+ck)q^{-1},\qquad q=\cos\frac{\theta}{2}+(n_1i+n_2j+n_3k)\sin\frac{\theta}{2}.\]
+So conjugation by a unit quaternion rotates 3D vectors. 
 
-In 2D we have complex numbers, and in 3D quaternions. To represent rotations of vectors in $\R^n$ we can use Clifford algebras. Given a vector space $V$ and a quadratic form $Q$ on $V$, the Clifford algebra $C(V,Q)$ is an associative algebra which contains a copy of $V$ and such that $v^2=Q(v)$ for all $v\in V$. This is the defining "universal property" of Clifford algebras, and to show that Clifford algebras exist for any $(V,Q)$ you can start with the tensor algebra and then take a quotient to enforce the desired relations. More practically, a basis $e_1,\dots,e_n$ for $V$ generates $C(V,Q)$ as an algebra, with the relations \[e_i^2=Q(e_i), \quad e_ie_j=-e_je_i.\]  
+In 2D we have complex numbers, and in 3D quaternions. To represent rotations of vectors in $\R^n$ we can use Clifford algebras. Given a vector space $V$ and a quadratic form $Q$ on $V$, the Clifford algebra $C(V,Q)$ is an associative algebra which contains a copy of $V$ and such that $v^2=Q(v)$ for all $v\in V$. This is the defining "universal property" of Clifford algebras, and to show that Clifford algebras exist for any $(V,Q)$ you can start with the tensor algebra and then take a quotient to enforce the desired relations. More practically, an orthonormal (with respect to $Q$) basis $e_1,\dots,e_n$ for $V$ generates $C(V,Q)$ as an algebra, with the relations \[e_i^2=Q(e_i), \quad e_ie_j=-e_je_i \text{ for }i\neq j\]  
 Then a basis for $C(V,Q)$ is \[\{e_{i_1}\cdots e_{i_k}:1\leq i_1&lt;\cdots&lt;i_k\leq n, 0\leq k\leq n\}\]
 where the $k=0$ case is just 1, which makes the dimension \[\dim C(V,Q) = \sum_{k=0}^n\binom{n}{k}=2^n.\]
-These are Clifford algebras, although I have been pretty loose with the details, this gets the point across still I think. </p>
+These are Clifford algebras, although I have been pretty loose with the details, this gets the point across still I think. 
+
+Now, what does this have to do with rotations? To answer this, remember the lesson from the cat animations in 2D: reflections generate rotations. So let's figure out how to describe a reflection in this Clifford algebra language. From now on, set $V=\R^n$ and \[Q(v) = \|v\|^2=v_1^2+\cdots+v_n^2 . \]
+Recall that if $u$ describes a unit normal vector to a plane of reflection, then the formula for reflecting over this plane is \[v\mapsto v-2(u\cdot v )u.\]
+When $u,v\in \R^n\subseteq C(\R^n,Q)$ then \[\begin{aligned}&amp;(u+v)^2=uv+vu+u^2+v^2=\|u\|^2+\|v\|^2+2u\cdot v\\
+&amp;\implies uv+vu=2u\cdot v\\
+&amp;\implies - uvu=v-2(u\cdot v)u \end{aligned}.\]
+So minus conjugation by $u$ reflects across the hyperplane normal to $u$. Now let's reflect first across the $u^\perp$ hyperplane, then the $w^\perp$ hyperplane for two unit vectors $u$ and $w$. Then \[v\mapsto (wu)v(uw),\]
+if $g=wu$ then $g^{-1}=uw$ and this action is exactly conjugation by $g$ \[v\mapsto gvg^{-1}.\] 
+So rotations in $\R^n$ are described by conjugation in the Clifford algebra.  
+
+</p>
                     </div>
                 </details>
 
