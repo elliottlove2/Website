@@ -111,15 +111,16 @@
             border-radius: 20px;
             background: #f3f5ef;
         }
-        .post-disclosure .post-tags > .post-status {
-            background: #faf3e6;
-            border-color: #e7d8bb;
-            color: #705733;
+        .post-title-row {
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.25rem 1rem;
         }
-        .post-completed {
-            margin-top: 2rem;
-            color: var(--accent);
+        .post-header .post-date {
+            margin: 0;
             font: 0.9rem/1.5 var(--font-body);
+            letter-spacing: normal;
         }
         .post-body {
             display: flow-root;
@@ -178,9 +179,9 @@
                  Add as many category tags as a post needs. -->
             <article class="blog-post" id="calculus" aria-labelledby="calculus-title">
                 <details class="post-disclosure">
-                    <summary class="post-header" aria-describedby="calculus-status" aria-labelledby="calculus-title">
+                    <summary class="post-header" aria-labelledby="calculus-title">
                         <h2 aria-labelledby="calculus-title">
-                            <span class="post-tags"><span>math</span><span>interactive</span><span class="post-status" id="calculus-status">In progress</span></span>
+                            <span class="post-tags"><span>math</span><span>interactive</span></span>
                             <span class="post-title" id="calculus-title" data-edit-id="calculus-title" data-edit-label="Post title" data-edit-group="Calculus" data-edit-multiline="false">Calculus</span>
                         </h2>
                     </summary>
@@ -332,39 +333,34 @@ The dot product with $\mathbf t$ measures the tangent part of $F$ around the cir
 
             <article class="blog-post" id="top-10-books-of-2026" aria-labelledby="books-title">
                 <details class="post-disclosure">
-                    <summary class="post-header" aria-describedby="books-status" aria-labelledby="books-title">
+                    <summary class="post-header" aria-labelledby="books-title">
                         <h2 aria-labelledby="books-title">
                             <span class="post-tags">
-                                <span>literature</span><span class="post-status" id="books-status">In progress</span>
+                                <span>literature</span>
                             </span>
-                            <span class="post-title" id="books-title" data-edit-id="books-title" data-edit-label="Post title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">My Favorite Books of 2026</span>
+                            <span class="post-title" id="books-title" data-edit-id="books-title" data-edit-label="Post title" data-edit-group="My Favorite Books of 2026" data-edit-multiline="false">My Favorite Books of 2026</span>
                         </h2>
                     </summary>
                     <div class="post-body">
-                <div class="post-text">
-                    <!-- WRITE HERE: an introduction to the list. Replace each title, author,
-                         and notes placeholder below with your own words. -->
-                    <ol class="book-list">
-                        <li><h3 data-edit-id="book-1-title" data-edit-label="Book 1 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Moby Dick </h3><p class="book-author" data-edit-id="book-1-author" data-edit-label="Book 1 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Herman Melville</p></li>
-                        <li><h3 data-edit-id="book-2-title" data-edit-label="Book 2 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Crime and Punishment</h3><p class="book-author" data-edit-id="book-2-author" data-edit-label="Book 2 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Fyodor Dostoevsky</p></li>
-                        <li><h3 data-edit-id="book-3-title" data-edit-label="Book 3 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-3-author" data-edit-label="Book 3 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                        <li><h3 data-edit-id="book-4-title" data-edit-label="Book 4 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-4-author" data-edit-label="Book 4 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                        <li><h3 data-edit-id="book-5-title" data-edit-label="Book 5 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-5-author" data-edit-label="Book 5 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                    </ol>
-                </div>
+                        <div class="post-text">
+                            <p data-edit-id="books-text" data-edit-label="Post text" data-edit-group="My Favorite Books of 2026" data-edit-multiline="true">My favorite book this year was Moby Dick</p>
+                        </div>
                     </div>
                 </details>
             </article>
 
             <article class="blog-post" id="reflections-rotations-and-spinors" aria-labelledby="reflections-title">
                 <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="reflections-title">
+                    <summary class="post-header" aria-labelledby="reflections-title" aria-describedby="reflections-date">
                         <h2 aria-labelledby="reflections-title">
                             <span class="post-tags">
                                 <span>math</span>
                                 <span>interactive</span>
                             </span>
-                            <span class="post-title" id="reflections-title" data-edit-id="reflections-title" data-edit-label="Post title" data-edit-group="Reflections and Rotations" data-edit-multiline="false">Reflections and Rotations</span>
+                            <span class="post-title-row">
+                                <span class="post-title" id="reflections-title" data-edit-id="reflections-title" data-edit-label="Post title" data-edit-group="Reflections and Rotations" data-edit-multiline="false">Reflections and Rotations</span>
+                                <time class="post-date" id="reflections-date" datetime="2026-11-08">November 8, 2026</time>
+                            </span>
                         </h2>
                     </summary>
                     <div class="post-body">
@@ -496,7 +492,6 @@ Note that in $\R^2$ and $\R^3$, the dimensions we can picture well, all rotation
                 </details>
 
                 <div class="post-text">
-                    <footer class="post-completed">Completed <time datetime="2026-11-08">November 8, 2026</time></footer>
                     <noscript><p>Enable JavaScript to use the interactive demos and typeset equations.</p></noscript>
                 </div>
                     </div>
