@@ -111,6 +111,16 @@
             border-radius: 20px;
             background: #f3f5ef;
         }
+        .post-disclosure .post-tags > .post-status {
+            background: #faf3e6;
+            border-color: #e7d8bb;
+            color: #705733;
+        }
+        .post-completed {
+            margin-top: 2rem;
+            color: var(--accent);
+            font: 0.9rem/1.5 var(--font-body);
+        }
         .post-body {
             display: flow-root;
             padding-block: 12px 40px;
@@ -120,8 +130,8 @@
             .post-disclosure > .post-header::before { right: 0; width: 32px; height: 32px; }
             .post-disclosure > .post-header::after { right: 12px; }
         }
-        #maxwell-vector-calculus .vector-demo { width: 100%; margin-block: 26px 40px; scroll-margin-top: 24px; }
-        #maxwell-vector-calculus .vector-demo > .post-text { width: min(960px, 100%); }
+        .calculus-vector-topic .vector-demo { width: 100%; margin-block: 26px 40px; scroll-margin-top: 24px; }
+        .calculus-vector-topic .vector-demo > .post-text { width: min(960px, 100%); }
         .right-hand-rule { width: min(220px, calc(100% - 3rem)); margin: 20px auto 30px; text-align: center; }
         .right-hand-rule img { display: block; width: 100%; height: auto; }
         .right-hand-rule figcaption { margin-top: 5px; color: var(--text-secondary); font: 13px/1.4 var(--font-body); }
@@ -159,7 +169,6 @@
         <header class="blog-header">
             <div class="blog-header-inner">
                 <h1 data-edit-id="blog-title" data-edit-label="Page title" data-edit-group="Blog page" data-edit-multiline="false">Blog</h1>
-                <p class="blog-subtitle" data-edit-id="blog-subtitle" data-edit-label="Subtitle" data-edit-group="Blog page" data-edit-multiline="false">This blog is where I share topics I find interesting. For the math posts, my goal is to make the topics very approachable and intuitive, using interactive animations.</p>
                 <img class="blog-banner" src="images/sperm-whale-open-water-v2.png" width="2172" height="724" alt="A sperm whale in open water with a small whaling boat in the distance, drawn in charcoal and sepia" fetchpriority="high">
             </div>
         </header>
@@ -169,9 +178,9 @@
                  Add as many category tags as a post needs. -->
             <article class="blog-post" id="calculus" aria-labelledby="calculus-title">
                 <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="calculus-title">
+                    <summary class="post-header" aria-describedby="calculus-status" aria-labelledby="calculus-title">
                         <h2 aria-labelledby="calculus-title">
-                            <span class="post-tags"><span>math</span><span>interactive</span></span>
+                            <span class="post-tags"><span>math</span><span>interactive</span><span class="post-status" id="calculus-status">In progress</span></span>
                             <span class="post-title" id="calculus-title" data-edit-id="calculus-title" data-edit-label="Post title" data-edit-group="Calculus" data-edit-multiline="false">Calculus</span>
                         </h2>
                     </summary>
@@ -267,36 +276,13 @@ Notice that for weak damping, when $\omega\approx \omega_0$, the amplitudes are 
                         </div>
                     </details>
                 </details>
-                    </div>
-                </details>
-            </article>
-            <article class="blog-post" id="maxwells-equations" aria-labelledby="maxwells-equations-title">
-                <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="maxwells-equations-title">
-                        <h2 aria-labelledby="maxwells-equations-title">
-                            <span class="post-tags">
-                                <span>math</span>
-                                <span>physics</span>
-                                <span>interactive</span>
-                            </span>
-                            <span class="post-title" id="maxwells-equations-title" data-edit-id="maxwells-equations-title" data-edit-label="Post title" data-edit-group="Maxwell's Equations" data-edit-multiline="false">Maxwell's Equations</span>
-                        </h2>
-                    </summary>
-                    <div class="post-body">
-                        <div class="post-text">
-                            <!-- WRITE HERE: introduce the directed reading on electromagnetism for mathematicians. -->
-                            <p data-edit-id="maxwells-equations-intro" data-edit-label="Post introduction" data-edit-group="Maxwell's Equations" data-edit-multiline="true">At the time of writing this, I am leading an undergraduate in a directed reading on the book "Electricity and Magnetism for Mathematicians" by Walter Garrity. The book is really good and I highly recommend it to anybody interested in math or physics. Another book that we're using is "A Visual Introduction to Differential Forms" by Jon Pierre Fortney, also very good. 
-
-This post includes all of the simulations and figures that I am creating to help supplement the math.  </p>
-                        </div>
-
-                        <details class="post-section" id="maxwell-vector-calculus" name="maxwell-sections">
-                            <summary><h3 id="maxwell-vector-calculus-title" data-edit-id="maxwell-vector-calculus-title" data-edit-label="Section title" data-edit-group="Maxwell's Equations · Vector Calculus" data-edit-multiline="false">Vector Calculus</h3></summary>
+                        <details class="post-section calculus-vector-topic" id="divergence" name="calculus-topics">
+                            <summary><h3 data-edit-id="calculus-divergence-title" data-edit-label="Topic title" data-edit-group="Calculus · Divergence" data-edit-multiline="false">Divergence</h3></summary>
                             <div class="post-text">
-                                <p data-edit-id="maxwell-vector-calculus-intro" data-edit-label="Section introduction" data-edit-group="Maxwell's Equations · Vector Calculus" data-edit-multiline="true">A vector field $F$ on $\R^n$ assigns to each point $\mathbf x\in \R^n$, a vector $F(\mathbf x)\in \R^n$. For a a point $\mathbf x$ the divergence of $F$ is a number that tells us how much the vector field is pointing out away from $\mathbf x$.  If we the region of radius $r$ around  around a point $\mathbf x$ is $D_r$, the divergence is  \[ \operatorname{div}F(\mathbf x)=\;\lim_{r\to 0}\;\frac{1}{\operatorname{area}(D_r)}\oint_{\partial D_r} F\cdot\mathbf n\,ds .\]
-The integral on the right side is measuring the flow of $F$ out of the region, and the dividing by the area accounts for the shrinking of the region. 
+                                <p data-edit-id="maxwell-vector-calculus-intro" data-edit-label="Section introduction" data-edit-group="Calculus · Divergence" data-edit-multiline="true">A vector field $F$ on $\R^n$ assigns to each point $\mathbf x\in \R^n$, a vector $F(\mathbf x)\in \R^n$. For a point $\mathbf x$ the divergence of $F$ is a number that tells us how much the vector field is pointing out away from $\mathbf x$.  If $D_r$ is the disk of radius $r$ around a point $\mathbf x$ in the plane, the divergence is  \[ \operatorname{div}F(\mathbf x)=\;\lim_{r\to 0}\;\frac{1}{\operatorname{area}(D_r)}\oint_{\partial D_r} F\cdot\mathbf n\,ds .\]
+The integral on the right side is measuring the flow of $F$ out of the region, and dividing by the area accounts for the shrinking of the region. 
 
-Te definition above is informative, but the definition that is easier to work with is \[
+The definition above is informative, but the definition that is easier to work with is \[
 \operatorname{div} F = \nabla \cdot F
 = \sum_{i=1}^n \frac{\partial F^i}{\partial x^i}.
 \]
@@ -313,9 +299,11 @@ In summary, the divergence of a vector field in $\R^n$ assigns to each point in 
                                     <divergence-probe class="blog-visualization" aria-label="Interactive divergence demonstration"></divergence-probe>
                                 </template>
                             </div>
-
+                        </details>
+                        <details class="post-section calculus-vector-topic" id="curl" name="calculus-topics">
+                            <summary><h3 data-edit-id="calculus-curl-title" data-edit-label="Topic title" data-edit-group="Calculus · Curl" data-edit-multiline="false">Curl</h3></summary>
                             <div class="post-text" id="maxwell-curl-definition-text">
-                                <p data-edit-id="maxwell-curl-definition" data-edit-label="Curl definition" data-edit-group="Vector Calculus · Curl" data-edit-multiline="true">Divergence of a vector field assigns a scalar to each point. For vector fields $F$ on $\R^3$, there is an operation called $\operatorname{curl}$ which creates another vector field. It measures how much the vector field $F$ is curling, and assigns a vector orthogonal to the curling, according to the right hand rule. 
+                                <p data-edit-id="maxwell-curl-definition" data-edit-label="Curl definition" data-edit-group="Calculus · Curl" data-edit-multiline="true">Divergence of a vector field assigns a scalar to each point. For vector fields $F$ on $\R^3$, there is an operation called $\operatorname{curl}$ which creates another vector field. It measures how much the vector field $F$ is curling, and assigns a vector orthogonal to the curling, according to the right hand rule. 
 
 The curl integral definition is similar to the divergence definition, the curl in the direction $\mathbf n$ measures how much $F$ is curling in a circle around in the plane orthogonal to $\mathbf n$, \[
 (\operatorname{curl} F)(\mathbf x)\cdot\mathbf n
@@ -331,134 +319,39 @@ The dot product with $\mathbf t$ measures the tangent part of $F$ around the cir
 
                             <div class="vector-demo" id="maxwell-curl">
                                 <div class="post-text demo-intro">
-                                    <p data-edit-id="maxwell-curl-intro" data-edit-label="Curl explanation" data-edit-group="Vector Calculus · Curl" data-edit-multiline="true">In this 2D slice, the curl points up out of the screen for counterclockwise rotation and into the screen for clockwise rotation. The faster the wheel spins, the more the vector field is curling. Move the wheel around in the different fields to see the curl of different vector fields. </p>
+                                    <p data-edit-id="maxwell-curl-intro" data-edit-label="Curl explanation" data-edit-group="Calculus · Curl" data-edit-multiline="true">In this 2D slice, the curl points up out of the screen for counterclockwise rotation and into the screen for clockwise rotation. The faster the wheel spins, the more the vector field is curling. Move the wheel around in the different fields to see the curl of different vector fields. </p>
                                 </div>
                                 <template class="demo-template">
                                     <curl-paddle-wheel class="blog-visualization" aria-label="Interactive curl demonstration"></curl-paddle-wheel>
                                 </template>
                             </div>
                         </details>
-
-                        <details class="post-section" id="maxwell-differential-forms" name="maxwell-sections">
-                            <summary><h3 id="maxwell-differential-forms-title" data-edit-id="maxwell-differential-forms-title" data-edit-label="Section title" data-edit-group="Maxwell's Equations · Differential Forms" data-edit-multiline="false">Differential Forms</h3></summary>
-                            <div class="post-text">
-                                <p data-edit-id="maxwell-differential-forms-intro" data-edit-label="Section introduction" data-edit-group="Maxwell's Equations · Differential Forms" data-edit-multiline="true">Differential forms measure volume. The integral </p>
-                            </div>
-                        </details>
                     </div>
                 </details>
             </article>
 
-            <article class="blog-post" id="dissipation-engineering" aria-labelledby="dissipation-engineering-title">
+            <article class="blog-post" id="top-10-books-of-2026" aria-labelledby="books-title">
                 <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="dissipation-engineering-title">
-                        <h2 aria-labelledby="dissipation-engineering-title">
+                    <summary class="post-header" aria-describedby="books-status" aria-labelledby="books-title">
+                        <h2 aria-labelledby="books-title">
                             <span class="post-tags">
-                                <span>physics</span>
+                                <span>literature</span><span class="post-status" id="books-status">In progress</span>
                             </span>
-                            <span class="post-title" id="dissipation-engineering-title" data-edit-id="dissipation-engineering-title" data-edit-label="Post title" data-edit-group="Dissipation Engineering" data-edit-multiline="false">Dissipation Engineering</span>
+                            <span class="post-title" id="books-title" data-edit-id="books-title" data-edit-label="Post title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">My Favorite Books of 2026</span>
                         </h2>
                     </summary>
                     <div class="post-body">
-                        <div class="post-text">
-                            <p data-edit-id="dissipation-engineering-intro" data-edit-label="Post introduction" data-edit-group="Dissipation Engineering" data-edit-multiline="true">The definition of dissipation is "the process of scattering, wasting, or gradually disappearing". When a physical system interacts with its environment, the system undergoes dissipation.
-
-This post is about dissipation in quantum systems, and how to engineer dissipation to control and protect quantum states. </p>
-                        </div>
-
-                        <details class="post-section" id="dissipation-open-systems-basics" name="dissipation-engineering-sections">
-                            <summary><h3 data-edit-id="dissipation-open-systems-basics-title" data-edit-label="Section title" data-edit-group="Dissipation Engineering · Open Systems Basics" data-edit-multiline="false">Open Systems Basics</h3></summary>
-                            <div class="post-text">
-                                <p data-edit-id="dissipation-open-systems-basics-text" data-edit-label="Section text" data-edit-group="Dissipation Engineering · Open Systems Basics" data-edit-multiline="true"></p>
-                            </div>
-                        </details>
-
-                        <details class="post-section" id="dissipation-preparing-states" name="dissipation-engineering-sections">
-                            <summary><h3 data-edit-id="dissipation-preparing-states-title" data-edit-label="Section title" data-edit-group="Dissipation Engineering · Preparing (steady) States" data-edit-multiline="false">Stabilizing States</h3></summary>
-                            <div class="post-text">
-                                <p data-edit-id="dissipation-preparing-states-text" data-edit-label="Section text" data-edit-group="Dissipation Engineering · Preparing (steady) States" data-edit-multiline="true"></p>
-                            </div>
-                        </details>
-
-                        <details class="post-section" id="dissipation-correcting-errors" name="dissipation-engineering-sections">
-                            <summary><h3 data-edit-id="dissipation-correcting-errors-title" data-edit-label="Section title" data-edit-group="Dissipation Engineering · Correcting Errors" data-edit-multiline="false">Correcting Errors</h3></summary>
-                            <div class="post-text">
-                                <p data-edit-id="dissipation-correcting-errors-text" data-edit-label="Section text" data-edit-group="Dissipation Engineering · Correcting Errors" data-edit-multiline="true"></p>
-                            </div>
-                        </details>
-                    </div>
-                </details>
-            </article>
-
-            <article class="blog-post" id="jaynes-cummings-model" aria-labelledby="jaynes-cummings-title">
-                <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="jaynes-cummings-title">
-                        <h2 aria-labelledby="jaynes-cummings-title">
-                            <span class="post-tags">
-                                <span>physics</span>
-                            </span>
-                            <span class="post-title" id="jaynes-cummings-title" data-edit-id="jaynes-cummings-title" data-edit-label="Post title" data-edit-group="The Jaynes Cummings Model" data-edit-multiline="false">The Jaynes Cummings Model</span>
-                        </h2>
-                    </summary>
-                    <div class="post-body">
-
                 <div class="post-text">
-                    <!-- WRITE HERE: opening paragraphs for The Jaynes Cummings Model.
-                         Use <p> for paragraphs, \( ... \) for inline math,
-                         and \[ ... \] for display math. -->
-                    <p data-edit-id="jc-intro" data-edit-label="Introduction · above Derivation" data-edit-group="The Jaynes Cummings Model" data-edit-multiline="true">The Jaynes Cummings model describes a two level system interacting with a single mode of an electromagnetic field. The Hamiltonian is \[H=\frac{\omega_q}{2}\sigma_z+\omega_ca^\dagger a+g(\sigma_+a+\sigma_-a^\dagger).\]
-This post will explore the ways in which this model beats a classical description, and what the dynamics look like. </p>
+                    <!-- WRITE HERE: an introduction to the list. Replace each title, author,
+                         and notes placeholder below with your own words. -->
+                    <ol class="book-list">
+                        <li><h3 data-edit-id="book-1-title" data-edit-label="Book 1 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Moby Dick </h3><p class="book-author" data-edit-id="book-1-author" data-edit-label="Book 1 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Herman Melville</p></li>
+                        <li><h3 data-edit-id="book-2-title" data-edit-label="Book 2 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Crime and Punishment</h3><p class="book-author" data-edit-id="book-2-author" data-edit-label="Book 2 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Fyodor Dostoevsky</p></li>
+                        <li><h3 data-edit-id="book-3-title" data-edit-label="Book 3 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-3-author" data-edit-label="Book 3 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
+                        <li><h3 data-edit-id="book-4-title" data-edit-label="Book 4 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-4-author" data-edit-label="Book 4 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
+                        <li><h3 data-edit-id="book-5-title" data-edit-label="Book 5 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-5-author" data-edit-label="Book 5 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
+                    </ol>
                 </div>
-
-                <details class="post-section" id="jc-derivation" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-derivation-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Derivation" data-edit-multiline="false">Derivation</h3></summary>
-                    <div class="post-text">
-                        <!-- WRITE HERE: derivation of the Jaynes Cummings model. -->
-                        <p data-edit-id="jc-derivation-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Derivation" data-edit-multiline="true"></p>
-                    </div>
-                </details>
-
-                <details class="post-section" id="jc-energy-levels" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-energy-levels-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Energy Levels" data-edit-multiline="false">Energy Levels</h3></summary>
-                    <div class="post-text">
-                        <!-- WRITE HERE: energy levels, equations, and figures. -->
-                        <p data-edit-id="jc-energy-levels-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Energy Levels" data-edit-multiline="true"></p>
-                    </div>
-                </details>
-
-                <!-- Rename these sections and fill them in as the post develops. -->
-                <details class="post-section" id="jc-section-3" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-section-3-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Section 3" data-edit-multiline="false">Collapses and Revivals</h3></summary>
-                    <div class="post-text">
-                        <!-- WRITE HERE: section 3. -->
-                        <p data-edit-id="jc-section-3-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Section 3" data-edit-multiline="true"></p>
-                    </div>
-                </details>
-
-                <details class="post-section" id="jc-section-4" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-section-4-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Section 4" data-edit-multiline="false">The Damped Jaynes Cummings Model</h3></summary>
-                    <div class="post-text">
-                        <!-- WRITE HERE: section 4. -->
-                        <p data-edit-id="jc-section-4-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Section 4" data-edit-multiline="true"></p>
-                    </div>
-                </details>
-
-                <details class="post-section" id="jc-section-5" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-section-5-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Section 5" data-edit-multiline="false">Section 5</h3></summary>
-                    <div class="post-text">
-                        <!-- WRITE HERE: section 5. -->
-                        <p data-edit-id="jc-section-5-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Section 5" data-edit-multiline="true"></p>
-                    </div>
-                </details>
-
-                <details class="post-section" id="jc-collapses-and-revivals" name="jaynes-cummings-sections">
-                    <summary><h3 data-edit-id="jc-collapses-and-revivals-title" data-edit-label="Section title" data-edit-group="Jaynes Cummings · Collapses and Revivals" data-edit-multiline="false">Section 6.</h3></summary>
-                    <div class="post-text">
-                        <p data-edit-id="jc-initial-state" data-edit-label="Initial state" data-edit-group="Jaynes Cummings · Collapses and Revivals" data-edit-multiline="true"></p>
-                        <!-- WRITE HERE: collapse and revival calculations, code, and plots. -->
-                        <p data-edit-id="jc-collapses-and-revivals-text" data-edit-label="Section text" data-edit-group="Jaynes Cummings · Collapses and Revivals" data-edit-multiline="true"></p>
-                    </div>
-                </details>
                     </div>
                 </details>
             </article>
@@ -483,9 +376,9 @@ This post will explore the ways in which this model beats a classical descriptio
                 <details class="post-section" id="reflections-2d" name="reflections-dimensions">
                     <summary><h3>2D</h3></summary>
                     <div class="post-text">
-                        <p class="post-explanation" data-edit-id="mirrors-intro" data-edit-label="Introduction to reflections" data-edit-group="2D · Rotating with mirrors" data-edit-multiline="true">Reflections in 2D provide a simple starting point for this post. In two dimensions, a mirror is a line called the \(\textit{axis of reflection}\). An object on one side of the axis gets flipped to the other side. A vector 
+                        <p class="post-explanation" data-edit-id="mirrors-intro" data-edit-label="Introduction to reflections" data-edit-group="2D · Rotating with mirrors" data-edit-multiline="true">Reflections in 2D provide a simple starting point for this post. In two dimensions, a mirror is a line called the \(\textit{axis of reflection}\). An object on one side of the axis gets flipped to the other side. 
 
-But how do we go from reflections to rotations? In the simulation below, you can see how two reflections combine to form a single rotation.</p>
+In the simulation below, you can see how two reflections combine to form a single rotation.</p>
                     </div>
                     <details class="blog-demo" name="reflections-2d-demos">
                         <summary>Rotating with mirrors</summary>
@@ -593,78 +486,18 @@ So minus conjugation by $u$ reflects across the hyperplane normal to $u$. Now le
 if $g=wu$ then $g^{-1}=uw$ and this action is exactly conjugation by $g$ \[v\mapsto gvg^{-1}.\] 
 So rotations in $\R^n$ are described by conjugation in the Clifford algebra.  
 
+Now the question is: given a desired plane of rotation, and an angle of rotation, what is $g$? To start, suppose the plane is spanned by orthonormal vectors $a,b\in \R^n$.  Then take \[u=a, w=\cos(\theta/2)a+\sin(\theta/2)b.\]
+Then with $g= wu$, \[gag^{-1}= \cos(\theta)a+\sin(\theta)b,\quad  gbg^{-1}=-\sin(2\delta)a+\cos(2\delta)b.\] 
+This is exactly a rotation by $\theta$ in the $a,b$ plane. Another way to write $g$ is by \[
+g=\cos\delta-c\sin\delta=e^{-\frac{\theta}{2} c}, \quad c=ab.\]
+Note that in $\R^2$ and $\R^3$, the dimensions we can picture well, all rotations are these simple rotations where we fix a normal vector / hyperplane and then rotate through. But for $n\geq 4$ dimensions, we also have rotations that rotate through 2 or more orthogonal 2D planes, which are products of these simple rotations we have developed. 
 </p>
                     </div>
                 </details>
 
                 <div class="post-text">
-                    <!-- WRITE HERE: closing paragraphs. -->
+                    <footer class="post-completed">Completed <time datetime="2026-11-08">November 8, 2026</time></footer>
                     <noscript><p>Enable JavaScript to use the interactive demos and typeset equations.</p></noscript>
-                </div>
-                    </div>
-                </details>
-            </article>
-
-            <article class="blog-post post-placeholder" id="covariant-derivatives" aria-labelledby="covariant-title">
-                <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="covariant-title">
-                        <h2 aria-labelledby="covariant-title">
-                            <span class="post-tags">
-                                <span>math</span>
-                                <span>physics</span>
-                            </span>
-                            <span class="post-title" id="covariant-title" data-edit-id="covariant-title" data-edit-label="Post title" data-edit-group="Covariant Derivatives" data-edit-multiline="false">Covariant Derivatives</span>
-                        </h2>
-                    </summary>
-                    <div class="post-body">
-                <div class="post-text">
-                    <p class="placeholder-note" data-edit-id="covariant-derivatives-intro" data-edit-label="Opening text" data-edit-group="Covariant Derivatives" data-edit-multiline="true">Coming soon.</p>
-                    <!-- WRITE HERE: the Covariant Derivatives post. -->
-                </div>
-                    </div>
-                </details>
-            </article>
-
-            <article class="blog-post post-placeholder" id="sperm-whales-and-moby-dick" aria-labelledby="whales-title">
-                <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="whales-title">
-                        <h2 aria-labelledby="whales-title">
-                            <span class="post-tags">
-                                <span>literature</span>
-                            </span>
-                            <span class="post-title" id="whales-title" data-edit-id="whales-title" data-edit-label="Post title" data-edit-group="Sperm Whales and Moby Dick" data-edit-multiline="false">Sperm Whales and Moby Dick</span>
-                        </h2>
-                    </summary>
-                    <div class="post-body">
-                <div class="post-text">
-                    <p class="placeholder-note" data-edit-id="sperm-whales-and-moby-dick-intro" data-edit-label="Opening text" data-edit-group="Sperm Whales and Moby Dick" data-edit-multiline="true">Coming soon.</p>
-                    <!-- WRITE HERE: the Sperm Whales and Moby Dick post. -->
-                </div>
-                    </div>
-                </details>
-            </article>
-
-            <article class="blog-post" id="top-10-books-of-2026" aria-labelledby="books-title">
-                <details class="post-disclosure">
-                    <summary class="post-header" aria-labelledby="books-title">
-                        <h2 aria-labelledby="books-title">
-                            <span class="post-tags">
-                                <span>literature</span>
-                            </span>
-                            <span class="post-title" id="books-title" data-edit-id="books-title" data-edit-label="Post title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">My Favorite Books of 2026</span>
-                        </h2>
-                    </summary>
-                    <div class="post-body">
-                <div class="post-text">
-                    <!-- WRITE HERE: an introduction to the list. Replace each title, author,
-                         and notes placeholder below with your own words. -->
-                    <ol class="book-list">
-                        <li><h3 data-edit-id="book-1-title" data-edit-label="Book 1 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Moby Dick </h3><p class="book-author" data-edit-id="book-1-author" data-edit-label="Book 1 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Herman Melville</p></li>
-                        <li><h3 data-edit-id="book-2-title" data-edit-label="Book 2 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Crime and Punishment</h3><p class="book-author" data-edit-id="book-2-author" data-edit-label="Book 2 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Fyodor Dostoevsky</p></li>
-                        <li><h3 data-edit-id="book-3-title" data-edit-label="Book 3 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-3-author" data-edit-label="Book 3 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                        <li><h3 data-edit-id="book-4-title" data-edit-label="Book 4 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-4-author" data-edit-label="Book 4 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                        <li><h3 data-edit-id="book-5-title" data-edit-label="Book 5 title" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Book Title</h3><p class="book-author" data-edit-id="book-5-author" data-edit-label="Book 5 author" data-edit-group="My 5 Favorite Books of 2026" data-edit-multiline="false">Author</p></li>
-                    </ol>
                 </div>
                     </div>
                 </details>
